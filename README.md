@@ -10,6 +10,7 @@ Code plugin marketplace.
 |---|---|
 | [website-checklist](skills/website-checklist/SKILL.md) | Runs a site through its launch or test checklist, one skill per item, and records progress in `docs/website-checklist.md` in the site's repo. |
 | [wp-markup-cleanup](skills/wp-markup-cleanup/SKILL.md) | Strips WordPress/page-builder classes, CSS and per-page header/footer files from a ported site, replacing them with a small class vocabulary, and proves the content did not change. Scripts in `scripts/`. |
+| [image-alt-text](skills/image-alt-text/SKILL.md) | Finds images with missing, empty or poor alt text across a built site and fixes them at the source, describing what each image shows without making screen readers read it twice. Script in `scripts/`. |
 | [inline-css-cleanup](skills/inline-css-cleanup/SKILL.md) | Moves CSS a generator inlines into every page (Astro `<Font />` @font-face rules, small component styles) into cached external files, drops unused font faces, and proves the pages look and read the same. Script in `scripts/`. |
 
 ## Install (any computer)
@@ -66,10 +67,18 @@ there load on their own as well, so every skill would show up twice.
    claude plugin validate ~/Code/sbo-skills
    ```
 
-4. Commit and push, then [get updates](#get-updates) on each computer:
+4. Commit and push:
 
    ```sh
    cd ~/Code/sbo-skills && git add -A && git commit -m "<skill>: <change>" && git push
+   ```
+
+5. On each computer, including this one, pull the new version and restart Claude Code (see
+   [Get updates](#get-updates)):
+
+   ```sh
+   claude plugin marketplace update sitebuilderone
+   claude plugin update sbo@sitebuilderone
    ```
 
 ### Layout

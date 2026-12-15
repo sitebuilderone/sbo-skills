@@ -19,24 +19,30 @@ pass on a site that is already live or in staging), or both.
 | # | Phase | Item | Skill | Mode | Skip when |
 |---|---|---|---|---|---|
 | 1 | Build | Repo builds and its own checks pass (build, tests, verify gates) | none, run the repo's commands | launch, test | no build step |
-| 2 | Build | Legacy WordPress/page-builder markup and CSS cleaned up | `wp-markup-cleanup` | launch | site wasn't ported from WordPress, or already clean |
-| 3 | Build | Code tidy-up of recent changes | `simplify` | launch | nothing changed in code |
-| 4 | Content | Copy proofread: typos, wrong numbers, placeholder text ("Suggested text:", lorem ipsum) | `copy-editing` | launch, test | |
-| 5 | Design | Visual and UX audit, polish pass | `impeccable` | launch | design signed off by a designer |
-| 6 | Design | Accessibility and interface guidelines review | `web-design-guidelines` | launch, test | |
-| 7 | SEO | Technical SEO: titles, descriptions, canonicals, headings, redirects, sitemap, robots | `seo-audit` | launch, test | |
-| 8 | SEO | Structured data (JSON-LD) valid and fitting each page type | `schema` | launch | |
-| 9 | SEO | Navigation, URL structure and internal links | `site-architecture` | launch | small site with unchanged structure |
-| 10 | SEO | Visibility in AI answers (ChatGPT, Perplexity, AI Overviews) | `ai-seo` | launch | |
-| 11 | Conversion | Key pages and contact or lead forms convert | `cro` | launch | |
-| 12 | Tracking | Analytics installed and firing on every page | `analytics` | launch, test | |
-| 13 | Tracking | Conversions (calls, form sends) tracked to ads and analytics | `conversion-tracking` | launch | no ads and no conversion goals |
-| 14 | Launch day | Indexing switch on (no `noindex`, robots.txt allows crawling), only on the production build | none, manual | launch | |
-| 15 | Launch day | Redirects from old URLs answer with one hop to the right page | none, manual (curl each) | launch | brand-new site |
-| 16 | Launch day | One real test submission through every form, received at the right address | none, manual | launch, test | no forms |
-| 17 | Launch day | 404 page, HTTPS, www/non-www and trailing-slash behaviour | none, manual (curl) | launch, test | |
-| 18 | Launch day | Sitemap submitted in Google Search Console and Bing Webmaster Tools | none, manual | launch | |
-| 19 | After launch | Re-run technical SEO 2 to 4 weeks after launch (coverage, 404s in Search Console) | `seo-audit` | launch | |
+| 2 | Build | Built HTML is readable: HTML compression off (Astro `compressHTML: false`) and every page formatted with Prettier after the build (`prettier` dev dependency, `format(html, { parser: 'html' })` in an `astro:build:done` hook). The formatter runs last, after any hook that reads the built HTML (sitemap, redirects), and those hooks' patterns allow attributes split across lines. After a build, JSON-LD still parses and pages render the same | none, manual (build, open a page in `dist/`, parse every JSON-LD block) | launch | the site owner wants minified HTML |
+| 3 | Build | Built CSS, JS and images served from a plainly named folder: Astro `build: { assets: 'assets' }` instead of the default `/_astro/`. Cosmetic only (folder names don't affect indexing), so do it before launch, because every asset URL changes. Don't use a folder that old-site redirects still cover (e.g. WordPress `/media/`), where new files could match a redirect rule. Update anything that names the old folder (`_headers` cache rules, Worker code, comments), and confirm the built HTML, `_redirects` and share-image URLs have no `/_astro/` left | none, manual (build, search `dist/` for `/_astro/`) | launch | not an Astro site, or the owner is happy with `/_astro/` |
+| 4 | Build | Legacy WordPress/page-builder markup and CSS cleaned up | `wp-markup-cleanup` | launch | site wasn't ported from WordPress, or already clean |
+| 5 | Build | Code tidy-up of recent changes | `simplify` | launch | nothing changed in code |
+| 6 | Content | Copy proofread: typos, wrong numbers, placeholder text ("Suggested text:", lorem ipsum) | `copy-editing` | launch, test | |
+| 7 | Content | Image files have descriptive, lowercase, hyphenated names that say what the image shows (`west-coast-geothermal.png`, `seabird-island-school-geothermal.jpg`), not generic ones (`logo`, `hero`, `image1`, `IMG_0042`) and no typos (`commerical`). Rename the source file and update its imports; a build hash added after the name is fine | none, manual (list the image source folders and the built image names) | launch | |
+| 8 | Content | Every image in the built HTML has non-empty alt text that describes what it shows (look at the image, don't guess from the file name). Bing Webmaster Tools reports `alt=""` as missing, and Astro writes it as a bare `alt`, so give hero backgrounds, card thumbnails and logos real alt (a nearby title or name is fine for cards); markdown images need `![description](…)`, not `![](…)` | none, manual (scan the built HTML for `<img>` without a non-empty `alt="…"`) | launch, test | |
+| 9 | Design | Visual and UX audit, polish pass | `impeccable` | launch | design signed off by a designer |
+| 10 | Design | Accessibility and interface guidelines review | `web-design-guidelines` | launch, test | |
+| 11 | Design | Back-to-top button: fixed bottom right, appears after about a screen of scrolling, scrolls smoothly (instantly under reduced motion), has an accessible name, moves focus back to the top, and doesn't cover footer links or other fixed UI on desktop or mobile | none, manual (scroll a long page with mouse and keyboard, check at phone width) | launch, test | every page is short (about two screens or less) |
+| 12 | Design | Scroll progress bar on desktop: fills left to right as the page scrolls and is full at the bottom; pure CSS (`animation-timeline: scroll()`) inside `@supports`, so unsupported browsers (Firefox) keep a plain bar; decorative only, no effect on mobile. Check the built CSS: minifiers can fold `animation-timeline` into the `animation` shorthand, which browsers reject, so write the longhands | none, manual (scroll a long page in Chrome or Safari at desktop width; read the compiled CSS) | launch, test | the design has no progress bar |
+| 13 | SEO | Technical SEO: titles, descriptions, canonicals, headings, redirects, sitemap, robots | `seo-audit` | launch, test | |
+| 14 | SEO | Structured data (JSON-LD) valid and fitting each page type | `schema` | launch | |
+| 15 | SEO | Navigation, URL structure and internal links | `site-architecture` | launch | small site with unchanged structure |
+| 16 | SEO | Visibility in AI answers (ChatGPT, Perplexity, AI Overviews) | `ai-seo` | launch | |
+| 17 | Conversion | Key pages and contact or lead forms convert | `cro` | launch | |
+| 18 | Tracking | Analytics installed and firing on every page | `analytics` | launch, test | |
+| 19 | Tracking | Conversions (calls, form sends) tracked to ads and analytics | `conversion-tracking` | launch | no ads and no conversion goals |
+| 20 | Launch day | Indexing switch on (no `noindex`, robots.txt allows crawling), only on the production build | none, manual | launch | |
+| 21 | Launch day | Redirects from old URLs answer with one hop to the right page | none, manual (curl each) | launch | brand-new site |
+| 22 | Launch day | One real test submission through every form, received at the right address | none, manual | launch, test | no forms |
+| 23 | Launch day | 404 page, HTTPS, www/non-www and trailing-slash behaviour | none, manual (curl) | launch, test | |
+| 24 | Launch day | Sitemap submitted in Google Search Console and Bing Webmaster Tools | none, manual | launch | |
+| 25 | After launch | Re-run technical SEO 2 to 4 weeks after launch (coverage, 404s in Search Console) | `seo-audit` | launch | |
 
 A row whose skill isn't installed stays on the list as a manual item: do the check by hand and
 note that the skill was missing.
@@ -80,7 +86,7 @@ Started <date> · Site <url> · Repo <path>
 - #<n> <item>: <what is wrong>, <who decides / what is needed>
 
 ## After launch
-- <date + 2–4 weeks>: re-run #19
+- <date + 2–4 weeks>: re-run #25
 ```
 
 ## Adding a skill to the checklist

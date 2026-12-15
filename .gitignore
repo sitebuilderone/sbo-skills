@@ -1,7 +1,3 @@
-# Managed by the Claude app (synced skills) or other tools; not ours to version.
-synced/
-.trash/
-find-skills
 .DS_Store
 node_modules/
 *-workspace/

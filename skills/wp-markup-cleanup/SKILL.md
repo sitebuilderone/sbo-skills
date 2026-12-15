@@ -15,7 +15,7 @@ The whole job rests on one rule: **change presentation, never content.** Text, l
 image sources and alt text, headings, and head tags must come out identical. Everything below
 is arranged so you can prove that, page by page, before and after.
 
-## Scripts (in `scripts/`, run from the project root)
+## Scripts (in this skill's `scripts/` folder; run them from the project root)
 
 | Script | What it does |
 |---|---|

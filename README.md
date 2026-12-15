@@ -1,33 +1,85 @@
-# Claude skills
+# sbo-skills
 
-Personal Claude Code skills, installed at `~/.claude/skills/` (this repo), so every project on
-this machine can use them. Branch `master` is the source of truth.
+SiteBuilderOne's Claude Code skills for building and launching websites, packaged as a Claude
+Code plugin marketplace.
+
+- Marketplace: `sitebuilderone`
+- Plugin: `sbo` (skills are called as `/sbo:<skill>`)
 
 | Skill | What it does |
 |---|---|
-| [wp-markup-cleanup](wp-markup-cleanup/SKILL.md) | Strips WordPress/page-builder classes, CSS and per-page header/footer files from a ported site, replacing them with a small class vocabulary, and proves the content did not change. Scripts in `scripts/`. |
-| [website-checklist](website-checklist/SKILL.md) | Runs a site through its launch or test checklist, one skill per item, and records progress in `docs/website-checklist.md` in the site's repo. |
+| [website-checklist](skills/website-checklist/SKILL.md) | Runs a site through its launch or test checklist, one skill per item, and records progress in `docs/website-checklist.md` in the site's repo. |
+| [wp-markup-cleanup](skills/wp-markup-cleanup/SKILL.md) | Strips WordPress/page-builder classes, CSS and per-page header/footer files from a ported site, replacing them with a small class vocabulary, and proves the content did not change. Scripts in `scripts/`. |
 
-## Working on a skill from a project
+## Install (any computer)
 
-Link the skill into the project, so edits there change this repo directly:
+In Claude Code:
 
-```sh
-ln -s ~/.claude/skills/<skill> <project>/.claude/skills/<skill>
-echo ".claude/skills/<skill>" >> <project>/.gitignore   # keep it out of the project's git
+```text
+/plugin marketplace add sitebuilderone/sbo-skills
+/plugin install sbo@sitebuilderone
 ```
 
-Then commit and push from here:
+Or from a terminal:
 
 ```sh
-cd ~/.claude/skills && git add -A && git commit -m "<skill>: <change>" && git push
+claude plugin marketplace add sitebuilderone/sbo-skills
+claude plugin install sbo@sitebuilderone
 ```
 
-## On another computer
+Restart Claude Code, then run a skill, for example `/sbo:website-checklist`. Claude also picks
+the skills up on its own when a request matches them.
+
+This installs for your user, so the skills work in every project on that computer. To add the
+plugin to one project only (recorded in that project's settings, so anyone who clones it is
+offered the plugin), add `--scope project` to the install command, run from the project folder.
+
+## Get updates
 
 ```sh
-git clone https://github.com/sitebuilderone/claude-skills.git ~/.claude/skills
+claude plugin marketplace update sitebuilderone
+claude plugin update sbo@sitebuilderone
 ```
 
-(If `~/.claude/skills` already exists, clone elsewhere and move its contents in, keeping any
-`synced/` folder the Claude app manages.)
+Then restart Claude Code. You can also turn on auto-update for the marketplace in `/plugin`
+→ Marketplaces.
+
+## Editing the skills (maintainer)
+
+The working copy lives at `~/Code/sbo-skills`. Do not keep it in `~/.claude/skills/`: skills
+there load on their own as well, so every skill would show up twice.
+
+1. Edit or add skills under `skills/`. A new skill is a folder `skills/<skill-name>/` with a
+   `SKILL.md` that has `name` and `description` frontmatter; scripts and reference files go in
+   the same folder. Add new skills to the table above.
+2. Try the change without installing anything:
+
+   ```sh
+   claude --plugin-dir ~/Code/sbo-skills
+   ```
+
+   That session loads this folder as the `sbo` plugin.
+3. Check the manifests:
+
+   ```sh
+   claude plugin validate ~/Code/sbo-skills
+   ```
+
+4. Commit and push, then [get updates](#get-updates) on each computer:
+
+   ```sh
+   cd ~/Code/sbo-skills && git add -A && git commit -m "<skill>: <change>" && git push
+   ```
+
+### Layout
+
+```text
+.claude-plugin/
+  marketplace.json   marketplace "sitebuilderone", lists the plugin
+  plugin.json        plugin "sbo"
+skills/
+  <skill-name>/SKILL.md
+```
+
+This repo is public. Keep client names, quotes, site details and credentials out of it,
+including in examples.

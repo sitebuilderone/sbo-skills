@@ -1,0 +1,16 @@
+{
+  "name": "sitebuilderone",
+  "owner": {
+    "name": "SiteBuilderOne"
+  },
+  "metadata": {
+    "description": "SiteBuilderOne's Claude Code skills for building and launching websites."
+  },
+  "plugins": [
+    {
+      "name": "sbo",
+      "source": "./",
+      "description": "Website launch checklist and WordPress markup clean-up skills."
+    }
+  ]
+}

@@ -31,19 +31,20 @@ pass on a site that is already live or in staging), or both.
 | 11 | Design | Accessibility and interface guidelines review | `web-design-guidelines` | launch, test | |
 | 12 | Design | Back-to-top button: fixed bottom right, appears after about a screen of scrolling, scrolls smoothly (instantly under reduced motion), has an accessible name, moves focus back to the top, and doesn't cover footer links or other fixed UI on desktop or mobile | none, manual (scroll a long page with mouse and keyboard, check at phone width) | launch, test | every page is short (about two screens or less) |
 | 13 | Design | Scroll progress bar on desktop: fills left to right as the page scrolls and is full at the bottom; pure CSS (`animation-timeline: scroll()`) inside `@supports`, so unsupported browsers (Firefox) keep a plain bar; decorative only, no effect on mobile. Check the built CSS: minifiers can fold `animation-timeline` into the `animation` shorthand, which browsers reject, so write the longhands | none, manual (scroll a long page in Chrome or Safari at desktop width; read the compiled CSS) | launch, test | the design has no progress bar |
-| 14 | SEO | Technical SEO: titles, descriptions, canonicals, headings, redirects, sitemap, robots | `seo-audit` | launch, test | |
-| 15 | SEO | Structured data (JSON-LD) valid and fitting each page type | `schema` | launch | |
-| 16 | SEO | Navigation, URL structure and internal links | `site-architecture` | launch | small site with unchanged structure |
-| 17 | SEO | Visibility in AI answers (ChatGPT, Perplexity, AI Overviews) | `ai-seo` | launch | |
-| 18 | Conversion | Key pages and contact or lead forms convert | `cro` | launch | |
-| 19 | Tracking | Analytics installed and firing on every page | `analytics` | launch, test | |
-| 20 | Tracking | Conversions (calls, form sends) tracked to ads and analytics | `conversion-tracking` | launch | no ads and no conversion goals |
-| 21 | Launch day | Indexing switch on (no `noindex`, robots.txt allows crawling), only on the production build | none, manual | launch | |
-| 22 | Launch day | Redirects from old URLs answer with one hop to the right page | none, manual (curl each) | launch | brand-new site |
-| 23 | Launch day | One real test submission through every form, received at the right address | none, manual | launch, test | no forms |
-| 24 | Launch day | 404 page, HTTPS, www/non-www and trailing-slash behaviour | none, manual (curl) | launch, test | |
-| 25 | Launch day | Sitemap submitted in Google Search Console and Bing Webmaster Tools | none, manual | launch | |
-| 26 | After launch | Re-run technical SEO 2 to 4 weeks after launch (coverage, 404s in Search Console) | `seo-audit` | launch | |
+| 14 | SEO | Every page has a unique title of about 60 characters and a meta description of about 140–160 that says what the page covers, using only facts the page states (read from the built HTML, so blog and location pages show their real titles). Everything meant to be found is indexable: `noindex` only on thank-you and form-error pages, no snippet blockers, robots.txt allows it, sitemap.xml lists exactly the indexable pages. A custom 404 page exists, is `noindex` and links to the main sections | `search-snippets` | launch, test | |
+| 15 | SEO | Technical SEO: canonicals, headings, redirects, site speed and anything `search-snippets` doesn't cover | `seo-audit` | launch, test | |
+| 16 | SEO | Structured data (JSON-LD) valid and fitting each page type | `schema` | launch | |
+| 17 | SEO | Navigation, URL structure and internal links | `site-architecture` | launch | small site with unchanged structure |
+| 18 | SEO | Visibility in AI answers (ChatGPT, Perplexity, AI Overviews) | `ai-seo` | launch | |
+| 19 | Conversion | Key pages and contact or lead forms convert | `cro` | launch | |
+| 20 | Tracking | Analytics installed and firing on every page | `analytics` | launch, test | |
+| 21 | Tracking | Conversions (calls, form sends) tracked to ads and analytics | `conversion-tracking` | launch | no ads and no conversion goals |
+| 22 | Launch day | Indexing switch on (no `noindex`, robots.txt allows crawling), only on the production build | none, manual | launch | |
+| 23 | Launch day | Redirects from old URLs answer with one hop to the right page | none, manual (curl each) | launch | brand-new site |
+| 24 | Launch day | One real test submission through every form, received at the right address | none, manual | launch, test | no forms |
+| 25 | Launch day | Live 404 page answers with a 404 status (`curl -sI` a made-up URL), HTTPS, www/non-www and trailing-slash behaviour | none, manual (curl) | launch, test | |
+| 26 | Launch day | Sitemap submitted in Google Search Console and Bing Webmaster Tools | none, manual | launch | |
+| 27 | After launch | Re-run technical SEO 2 to 4 weeks after launch (coverage, 404s in Search Console) | `seo-audit` | launch | |
 
 A row whose skill isn't installed stays on the list as a manual item: do the check by hand and
 note that the skill was missing.
@@ -87,7 +88,7 @@ Started <date> · Site <url> · Repo <path>
 - #<n> <item>: <what is wrong>, <who decides / what is needed>
 
 ## After launch
-- <date + 2–4 weeks>: re-run #26
+- <date + 2–4 weeks>: re-run #27
 ```
 
 ## Adding a skill to the checklist

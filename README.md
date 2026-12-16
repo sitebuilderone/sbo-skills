@@ -12,6 +12,7 @@ Code plugin marketplace.
 | [wp-markup-cleanup](skills/wp-markup-cleanup/SKILL.md) | Strips WordPress/page-builder classes, CSS and per-page header/footer files from a ported site, replacing them with a small class vocabulary, and proves the content did not change. Scripts in `scripts/`. |
 | [image-alt-text](skills/image-alt-text/SKILL.md) | Finds images with missing, empty or poor alt text across a built site and fixes them at the source, describing what each image shows without making screen readers read it twice. Script in `scripts/`. |
 | [inline-css-cleanup](skills/inline-css-cleanup/SKILL.md) | Moves CSS a generator inlines into every page (Astro `<Font />` @font-face rules, small component styles) into cached external files, drops unused font faces, and proves the pages look and read the same. Script in `scripts/`. |
+| [search-snippets](skills/search-snippets/SKILL.md) | Reviews every page's title and meta description against Google's guidance (about 60 and 140–160 characters, unique, true to the page) and fixes them at the source, checks that everything meant to be indexed can be (robots meta, noindex, canonical, robots.txt, sitemap.xml), and adds a custom 404 page. Script in `scripts/`. |
 
 ## Install (any computer)
 

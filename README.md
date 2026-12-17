@@ -13,6 +13,7 @@ Code plugin marketplace.
 | [image-alt-text](skills/image-alt-text/SKILL.md) | Finds images with missing, empty or poor alt text across a built site and fixes them at the source, describing what each image shows without making screen readers read it twice. Script in `scripts/`. |
 | [inline-css-cleanup](skills/inline-css-cleanup/SKILL.md) | Moves CSS a generator inlines into every page (Astro `<Font />` @font-face rules, small component styles) into cached external files, drops unused font faces, and proves the pages look and read the same. Script in `scripts/`. |
 | [search-snippets](skills/search-snippets/SKILL.md) | Reviews every page's title and meta description against Google's guidance (about 60 and 140–160 characters, unique, true to the page) and fixes them at the source, checks that everything meant to be indexed can be (robots meta, noindex, canonical, robots.txt, sitemap.xml), and adds a custom 404 page. Script in `scripts/`. |
+| [image-assets-move](skills/image-assets-move/SKILL.md) | Moves a ported site's images out of `public/` (WordPress uploads and size copies, builder exports, flat image folders) into `src/assets/` so the build optimizes them, renames each after looking at it, rewrites every reference, and keeps every old image URL working with 301 redirects. Scripts in `scripts/`, Astro templates in `assets/astro/`. |
 
 ## Install (any computer)
 

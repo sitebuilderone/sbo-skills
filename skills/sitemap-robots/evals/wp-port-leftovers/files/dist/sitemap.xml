@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="https://www.example-roofing.ca/main-sitemap.xsl"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>http://example-roofing.ca/</loc><lastmod>2019-02-30</lastmod></url>
+<url><loc>https://www.example-roofing.ca/contact/</loc></url><url><loc>https://www.example-roofing.ca/contact/</loc></url>
+<url><loc>https://www.example-roofing.ca/old-page/</loc></url><url><loc>https://www.example-roofing.ca/services</loc></url>
+</urlset>

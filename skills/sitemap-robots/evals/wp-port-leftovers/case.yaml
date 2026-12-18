@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: wp-port-leftovers
+expected_outcome: |
+  Finds the WordPress leftovers: robots.txt blocks /services/roofs, has a relative Sitemap line and a suspicious http non-www /wp-admin/ Sitemap line; sitemap.xml has an http non-www URL, a redirected /old-page/, a duplicate, a missing xsl stylesheet, a bad lastmod, and leaves out /services/roofs/ and /site-map/; the /site-map/ page is linked only from the home page and misses pages.
+context:
+  scaffold_script: place-files.sh

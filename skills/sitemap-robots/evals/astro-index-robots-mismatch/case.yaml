@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: astro-index-robots-mismatch
+expected_outcome: |
+  Reports that the only XML sitemap is sitemap-index.xml (with sitemap-0.xml) and that robots.txt names a sitemap.xml that does not exist; that /thank-you/ (noindex) is listed and /blog/new-post/ is missing; that there is no HTML sitemap page. Says which URL to submit.
+context:
+  scaffold_script: place-files.sh

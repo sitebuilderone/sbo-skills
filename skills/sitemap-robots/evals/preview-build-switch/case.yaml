@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: preview-build-switch
+expected_outcome: |
+  Recognizes a preview/staging build (robots.txt Disallow: / and noindex on every page) instead of calling it broken; confirms sitemap.xml and the /sitemap/ page cover all 5 pages; says the production build must allow crawling and add a Sitemap: line, and does not tell the user to remove the block from the preview.
+context:
+  scaffold_script: place-files.sh

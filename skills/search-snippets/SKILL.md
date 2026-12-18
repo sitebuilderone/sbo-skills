@@ -82,6 +82,9 @@ Check each item and fix plain mistakes; ask before changing what is indexed.
 | Snippet blockers | No `nosnippet`, `max-snippet:0` or `data-nosnippet` unless deliberate |
 | robots.txt | Doesn't disallow indexable pages (blocked pages' tags are never read); names the sitemap |
 | sitemap.xml | Lists every indexable page and no noindex page |
+
+For a full check of robots.txt, every sitemap file (indexes, leftovers from an old site, origin,
+redirected URLs) and the HTML sitemap page, and how to fix each, use the `sitemap-robots` skill.
 | Canonical | Each page points to its own absolute production URL (right host, trailing slash style) |
 | Redirects | Server 301s, not `<meta http-equiv="refresh">` |
 | Basics | `charset` and `viewport` present |

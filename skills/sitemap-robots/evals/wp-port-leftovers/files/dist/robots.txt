@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /wp-admin/
+Disallow: /services/roofs
+
+Sitemap: /sitemap.xml
+Sitemap: http://example-roofing.ca/wp-admin/css/temp/sitemap.xml
